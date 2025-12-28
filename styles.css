@@ -1,0 +1,443 @@
+/* ===========================
+   State Church — styles.css
+   ===========================
+   Font families used in HTML:
+   - Poppins (body)
+   - Playfair Display (headings)
+*/
+
+/* ---------- Root / Colors ---------- */
+:root{
+  --bg: #0b1220;            /* deep slate */
+  --card: rgba(255,255,255,0.04);
+  --muted: #bfc9d6;
+  --text: #e6eef8;
+  --accent: #234E70;        /* royal blue */
+  --accent-2: #D4AF37;      /* gold */
+  --cta: linear-gradient(135deg,#234E70,#1f6b96);
+  --glass: rgba(255,255,255,0.03);
+  --glass-strong: rgba(255,255,255,0.06);
+  --shadow: 0 8px 30px rgba(2,6,23,0.6);
+  --radius: 14px;
+  --max-width: 1100px;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #061224 0%, var(--bg) 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+
+/* Skip link for accessibility */
+.skip-link{
+  position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip-link:focus{
+  left:10px;top:10px;width:auto;height:auto;padding:.5rem .75rem;background:#fff;color:#000;border-radius:6px;z-index:9999;
+}
+
+/* ---------- Header / Nav ---------- */
+.navbar{
+  position:sticky;top:0;z-index:1000;
+  backdrop-filter: blur(6px) saturate(120%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem}
+.logo{font-family:'Playfair Display', serif;font-size:1.25rem;color:var(--text);font-weight:700;letter-spacing:0.2px}
+.navbar nav ul{list-style:none;display:flex;gap:1rem;margin:0;padding:0;align-items:center}
+.navbar nav a{color:var(--muted);text-decoration:none;padding:.45rem .6rem;border-radius:8px;font-weight:600;font-size:.95rem}
+.navbar nav a:hover, .navbar nav a:focus{color:var(--text);background:rgba(255,255,255,0.02);outline:none;box-shadow:var(--shadow)}
+
+/* ---------- HERO (video only inside this section) ---------- */
+.hero{
+  position:relative;height:88vh;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.bg-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:contrast(.95) saturate(1);
+}
+.hero::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(3,6,23,0.45) 10%, rgba(3,6,23,0.6) 60%);z-index:0;
+}
+.hero .hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:980px}
+.hero h1{font-family:'Playfair Display',serif;font-size:2.6rem;margin:0 0 .4rem;color:#fff;letter-spacing:-0.6px}
+.hero p{margin:0 0 1rem;color:var(--muted);font-size:1.05rem}
+.btn{display:inline-block;padding:.75rem 1.15rem;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;background:var(--cta);box-shadow:0 8px 24px rgba(12,25,45,0.6);transition:transform .18s ease, box-shadow .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:linear-gradient(135deg,#1f6b96,#2b9dd7)}
+
+/* ---------- Sections ---------- */
+section{padding:3.2rem 1rem}
+.section-inner{max-width:var(--max-width);margin:0 auto}
+
+/* Headings */
+h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin:.25rem 0 1rem;color:var(--accent-2)}
+.lead{color:var(--muted);max-width:60ch;margin:0 auto 1rem;text-align:center}
+
+/* ---------- About ---------- */
+.about .card{background:var(--glass);border-radius:12px;padding:1.25rem;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);max-width:980px;margin:0 auto}
+
+/* ---------- Team (circular images grid) ---------- */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.15rem;align-items:start}
+.member{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1rem;border-radius:12px;text-align:center;transition:transform .25s ease;box-shadow:0 8px 30px rgba(2,6,23,0.45)}
+.member:hover{transform:translateY(-8px)}
+.member img{width:120px;height:120px;border-radius:999px;border:4px solid rgba(212,175,55,0.14);object-fit:cover;display:block;margin:0 auto 0.6rem;}
+
+/* ---------- Programs (table) ---------- */
+.programs .table-wrap{overflow:auto;border-radius:12px;background:var(--glass);padding: .6rem;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow)}
+.programs table{width:100%;border-collapse:collapse;min-width:600px;}
+.programs th, .programs td{padding:.9rem 1rem;text-align:center;border-bottom:1px solid rgba(255,255,255,0.03);color:var(--text)}
+.programs th{background:linear-gradient(90deg,var(--accent),#1f6b96);color:#fff;font-weight:700;text-transform:uppercase;font-size:.88rem;letter-spacing:1px}
+.programs tr:nth-child(even){background:rgba(255,255,255,0.01)}
+.programs tr:hover{background:rgba(212,175,55,0.035);transform:translateY(0);transition:background .18s}
+
+/* ---------- Sermons (TV style) ---------- */
+.sermon-card{max-width:420px;margin:0 auto;text-align:center;padding:1.2rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow)}
+.sermon-card i{color:var(--accent);display:block;margin-bottom:.6rem}
+.sermon-card p{color:var(--muted)}
+
+/* ---------- Telecast scripture ---------- */
+.telecast{background:linear-gradient(90deg, rgba(35,78,112,0.06), rgba(212,175,55,0.04));text-align:center;padding:1.6rem;border-radius:12px;max-width:900px;margin:0 auto}
+#scripture{font-style:italic;font-size:1.1rem;color:var(--text)}
+
+/* ---------- Donate accounts (cards) ---------- */
+.accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:980px;margin:0 auto}
+.account-card{padding:1rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);text-align:center}
+.account-card h3{margin:0 0 .35rem;color:var(--accent-2)}
+.account-card p{color:var(--muted);font-weight:600}
+.copy-btn{margin-top:.6rem;padding:.5rem .75rem;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer;}
+
+/* ---------- Map (iframe already embedded) ---------- */
+.map-container{max-width:1100px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03)}
+
+/* ---------- Contact (advanced CSS) ---------- */
+.contact-wrap{display:grid;grid-template-columns:1fr;gap:1rem;max-width:980px;margin:0 auto}
+.contact-form{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:.7rem
+}
+.contact-form input,.contact-form textarea{
+  background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.8rem;border-radius:8px;color:var(--text)
+}
+.contact-form textarea{min-height:110px;resize:vertical}
+.contact-form button{align-self:flex-end;padding:.6rem 1rem;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700}
+
+/* ---------- Social icons (app colors) ---------- */
+.socials{display:flex;gap:0.6rem;justify-content:center;margin-top:1rem}
+.socials a{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:10px;color:#fff;text-decoration:none;font-size:1.05rem}
+.socials .whatsapp{background:#25D366}
+.socials .tiktok{
+  background:linear-gradient(45deg,#69C9D0,#EE1D52); /* TikTok-like gradient */
+}
+.socials .youtube{background:#FF0000}
+.socials .facebook{background:#1877F2}
+
+/* ---------- Chatbot floating ---------- */
+.chatbot{
+  position:fixed;right:18px;bottom:18px;z-index:1200;width:62px;height:62px;border-radius:50%;
+  display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 12px 30px rgba(2,6,23,0.45);cursor:pointer;border:4px solid rgba(255,255,255,0.04)
+}
+.chatbot:active{transform:scale(.98)}
+
+/* ---------- Small Toast ---------- */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:rgba(0,0,0,0.8);color:#fff;padding:.6rem .9rem;border-radius:8px;font-weight:600;z-index:1500;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+}
+.toast.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(-6px)}
+
+/* ---------- Accessibility focus ---------- */
+a:focus,button:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px rgba(212,175,55,0.14);border-radius:8px}
+
+/* ---------- Responsive ---------- */
+@media (min-width:880px){
+  .hero h1{font-size:3.4rem}
+  .contact-wrap{grid-template-columns:1fr 360px}
+}
+@media (max-width:880px){
+  .navbar nav ul{display:none} /* optional: show mobile menu toggle - keep simple for now */
+  .hero{height:70vh}
+  .hero h1{font-size:1.9rem}
+}
+
+
+/* Contact Section */
+.contact {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(90deg, #ffb347, #ffcc33);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+};
+
+
+
+
+
+
+
+
+
+
+
+/* Contact Section */
+.contact {
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(90deg, #ffb347, #ffcc33);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Grid Layout */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Contact Cards */
+.contact-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease-in-out;
+}
+
+.contact-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Form Styles */
+.contact-form h3,
+.contact-info h3 {
+  margin-bottom: 1.5rem;
+  color: #ffcc33;
+}
+
+.contact-form label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.9rem;
+  margin-bottom: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  background: rgba(255, 255, 255, 0.25);
+  outline: none;
+  box-shadow: 0 0 10px #ffcc33;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ffb347, #ffcc33);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+  color: #000;
+}
+
+.contact-form button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #ffcc33, #ffb347);
+}
+
+/* Info Section */
+.contact-info p {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+}
+
+.contact-info a {
+  color: #ffcc33;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+  color: #ffb347;
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- EDRM Logo Styling ---------- */
+.edrm-logo {
+  width: 90px;                 /* smaller logo */
+  height: 90px;
+  border-radius: 50%;          /* makes it perfectly circular */
+  object-fit: cover;           /* keeps image ratio correct */
+  border: 3px solid rgba(212, 175, 55, 0.5);  /* soft gold border */
+  box-shadow: 0 0 20px rgba(212,175,55,0.25);
+  animation: rotateLogo 15s linear infinite;  /* rotates every 15 seconds */
+  transition: transform 0.4s ease-in-out;
+}
+
+/* rotation keyframes */
+@keyframes rotateLogo {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* optional: slightly enlarge on hover */
+.edrm-logo:hover {
+  transform: scale(1.05);
+}
+
+
+
+
+.social.instagram:hover {
+  box-shadow: 0 0 20px rgba(253, 89, 73, 0.6);
+}
+
+
+
+/* Location Section */
+.location {
+  padding: 4rem 1.5rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  text-align: center;
+}
+
+.location h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem;
+  color: var(--accent-2);
+  margin-bottom: 0.5rem;
+}
+
+.location .lead {
+  color: var(--muted);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* Map Container */
+.map-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+  transition: transform 0.4s ease;
+}
+
+.map-container:hover {
+  transform: translateY(-6px);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 380px;
+  border: none;
+}
+
+/* Direction Button */
+.direction-btn {
+  margin-top: 1.8rem;
+}
+
+.direction-btn .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .map-container iframe {
+    height: 300px;
+  }
+}
+
+
+.map-container iframe {
+  width: 100%;
+  height: 380px;
+  border: none;
+  border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+  .map-container iframe {
+    height: 300px;
+  }
+}
